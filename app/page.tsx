@@ -108,6 +108,23 @@ function PapersSection() {
   const papers = useMemo(() => {
     return [
       {
+        title: "AI-Driven Reproducibility and Analytical Robustness in Scientific Discovery",
+        authors:
+          "Shicheng Liu, Krista Opsahl-Ong, Andrew Drozdov, Julian Killingback, Arnav Singhvi, Ronak Pradeep, Michael Bendersky, James C. Dickerson, Monica S. Lam",
+        venue: "arXiv",
+        link: "https://arxiv.org/abs/2610.23845",
+        subtopics: ["Large Language Models", "Evaluation"],
+        year: 2026,
+      },
+      {
+        title: "Methods, Devices and Systems for Reranking Digital Information with a Machine Learning Model",
+        authors: "Xueguang Ma, Xinyu Zhang, Ronak Pradeep, Jimmy Lin, M. W. Wilson",
+        venue: "US Patent App. 19/159,230",
+        link: "",
+        subtopics: ["Retrieval", "Reranking"],
+        year: 2026,
+      },
+      {
         title: "Auto-Judge: A Cross-Task Benchmark for Comparing LLM Judges for Citation-Grounded RAG",
         authors:
           "Naghmeh Farzi, Tim Hagen, Eugene Yang, Maik Fröbe, Ronak Pradeep, Hossein A. Rahmani, Xi Wang, Oleg Zendel, Martin Potthast, Laura Dietz",
@@ -239,6 +256,14 @@ function PapersSection() {
         venue: "SIGIR 2025",
         link: "https://dl.acm.org/doi/10.1145/3726302.3730287",
         subtopics: ["Retrieval", "Reranking", "Large Language Models"],
+        year: 2025,
+      },
+      {
+        title: "Eval4RAG: Workshop on Evaluation of Retrieval-Augmented Generation Systems",
+        authors: "Eugene Yang, Ronak Pradeep, Dake Zhang, Sean MacAvaney, Maria Maistro, Mohammad Aliannejadi",
+        venue: "ECIR 2025",
+        link: "",
+        subtopics: ["Retrieval-Augmented Generation", "Evaluation"],
         year: 2025,
       },
       {
@@ -1134,7 +1159,7 @@ export default function HomePage() {
           <h2 className="text-[2rem] md:text-[2.5rem] leading-[1.1] font-display font-semibold text-foreground mb-10">Mentorship</h2>
           <div className="prose prose-lg text-muted-foreground max-w-[65ch] mb-10 leading-relaxed">
             <p>
-              During my PhD journey, I had the privilege of mentoring over 40 undergraduate and graduate students!
+              During my PhD journey, I had the privilege of mentoring over 40 undergraduate and graduate students from the University of Waterloo!
               Below are some of the amazing students I've had the honor to work with (ordered lexicographically by last name):
             </p>
           </div>
@@ -1229,9 +1254,7 @@ export default function HomePage() {
                   the Beatles song
                 </Link>
                 . Curated by a younger me for{" "}
-                <Link href="https://en.wikipedia.org/wiki/Antheia" className="underline-wavy italic text-foreground">
-                  someone who stole my heart
-                </Link>
+                <span className="italic text-foreground">someone who stole my heart</span>
                 .
                 </p>
                 <p className="text-muted-foreground mb-5 text-sm italic">

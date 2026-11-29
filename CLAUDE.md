@@ -19,9 +19,9 @@ No test suite exists. Verify changes with `pnpm build` (strict TS errors are cur
 
 **Framework:** Next.js 15 App Router with static export (`output: 'export'` in next.config.mjs). No SSR — everything is statically generated.
 
-**Styling:** Tailwind CSS with a custom design system defined in `app/globals.css` (HSL color variables) and `tailwind.config.ts` (fonts, extended colors). Two themes: warm paper-tone light mode, true-black dark mode, both with violet primary accent. Custom spectral gradient utilities (`.text-spectrum`, `.border-spectrum`, `.chip-*` classes).
+**Styling:** Tailwind CSS with a custom design system defined in `app/globals.css` (HSL color variables) and `tailwind.config.ts` (fonts, extended colors). "Ink and paper" look: off-white paper light mode, near-black dark mode, neutral ink primary (no colored accent). Links use the underlined `.link` utility; filter chips are neutral. Spectrum color variables and `.text-spectrum` / `.border-spectrum` / `.hover-glow-spectrum` utilities remain for the prism visuals.
 
-**Typography:** Playfair Display (display), Source Serif 4 (body), JetBrains Mono (code) — loaded via Google Fonts in `app/layout.tsx`.
+**Typography:** Barlow Condensed (display), IBM Plex Sans (body), IBM Plex Mono (code) — loaded via `next/font/google` in `app/layout.tsx` as `--font-display` / `--font-sans` / `--font-mono`.
 
 **UI Components:** shadcn/ui (Radix primitives) in `components/ui/`. Config in `components.json` with path aliases `@/components`, `@/ui`, `@/lib`, `@/hooks`.
 
