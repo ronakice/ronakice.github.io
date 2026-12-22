@@ -1,20 +1,16 @@
-name: Deploy Next.js site to Pages
+name: Deploy site to Pages
 
 on:
   push:
     branches: ["master"]
     paths:
-      - "app/**"
-      - "components/**"
-      - "hooks/**"
-      - "lib/**"
+      - "src/**"
       - "public/**"
       - "package.json"
       - "pnpm-lock.yaml"
-      - "next.config.mjs"
-      - "tailwind.config.ts"
+      - "astro.config.mjs"
       - "tsconfig.json"
-      - "postcss.config.mjs"
+      - ".github/workflows/deploy.yml"
   workflow_dispatch:
 
 permissions:
@@ -30,29 +26,23 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-      
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
+      - uses: actions/checkout@v4
+
+      # The pnpm version comes from "packageManager" in package.json.
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
         with:
-          node-version: '18'
-      
-      - name: Setup pnpm
-        uses: pnpm/action-setup@v2
+          node-version: 22
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm check
+      - run: pnpm build
+
+      - uses: actions/upload-pages-artifact@v3
         with:
-          version: 9
-      
-      - name: Install dependencies
-        run: pnpm install
-      
-      - name: Build with Next.js
-        run: pnpm build
-      
-      - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: ./out
+          path: ./dist
 
   deploy:
     environment:
@@ -63,4 +53,4 @@ jobs:
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4 
+        uses: actions/deploy-pages@v4

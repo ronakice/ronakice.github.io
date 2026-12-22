@@ -1,0 +1,25 @@
+---
+import Portrait from "./Portrait.astro"
+import Heartbeat from "./Heartbeat.astro"
+// Fixed at build time, so it is the date of the last deploy.
+const updated = new Date().toLocaleDateString("en-US", { month: "long", year: "numeric" })
+---
+<footer class="wrap">
+  <Portrait />
+  <div class="end">
+    <p>&ldquo;There is no dark side of the moon really. Matter of fact, it&rsquo;s all dark.&rdquo; <Heartbeat /></p>
+    <p class="quiet small">Last updated {updated}</p>
+  </div>
+</footer>
+
+<style>
+  footer { padding-bottom: 3rem; }
+  /* The drawing has air on both sides of its canvas. */
+  footer :global([data-portrait] button) { margin-left: -3.25rem; }
+  .end { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0.5rem 2rem; margin-top: 1.5rem; }
+  /* The spoken line, the quote and the date share the page's content column. */
+  @media (min-width: 56rem) {
+    footer :global([data-portrait]) { column-gap: 4.25rem; }
+    .end { position: relative; margin: -4.5rem 0 0 calc(var(--aside) + 3rem); }
+  }
+</style>

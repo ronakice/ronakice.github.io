@@ -1,6 +1,7 @@
 node_modules
-.next
-out
+dist
+.astro
+.pnpm-store
 .DS_Store
+.claude
 *.tsbuildinfo
-.claude/

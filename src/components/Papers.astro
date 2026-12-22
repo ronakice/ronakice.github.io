@@ -1,0 +1,139 @@
+---
+import { papers } from "../data/papers"
+import { topics } from "../data/topics"
+
+const me = "Ronak Pradeep"
+---
+
+<section id="papers" class="section wrap">
+  <div class="split">
+    <h2>Papers</h2>
+    <div class="controls">
+      <input
+        type="search"
+        aria-label="Search papers"
+        aria-keyshortcuts="/"
+        placeholder="Title, author, venue or year"
+        autocomplete="off"
+        autocapitalize="off"
+        spellcheck="false"
+        enterkeyhint="search"
+      />
+      <div class="topics" role="group" aria-label="Topic">
+        {
+          topics.map((topic) => (
+            <button
+              type="button"
+              aria-pressed="false"
+              data-topic={topic.id}
+              data-terms={"long" in topic ? topic.long : undefined}
+            >
+              {topic.name}
+            </button>
+          ))
+        }
+      </div>
+      <p class="count quiet small" aria-live="polite">{papers.length} papers</p>
+    </div>
+  </div>
+
+  <ol class="papers">
+    {
+      papers.map((paper, i) => (
+        <li
+          class:list={["row", { dated: paper.year !== papers[i - 1]?.year }]}
+          data-topics={paper.topics.join(" ")}
+          data-keywords={paper.keywords?.join(" ")}
+        >
+          <span class="year">{paper.year}</span>
+          <div>
+            <h3 class="title">
+              {paper.link ? (
+                <a href={paper.link} target="_blank" rel="noopener">{paper.title}</a>
+              ) : (
+                paper.title
+              )}
+            </h3>
+            <p class="authors quiet small">
+              {paper.authors.split(me).map((part, j) => (
+                <Fragment>{j > 0 && <span class="me">{me}</span>}{part}</Fragment>
+              ))}
+            </p>
+          </div>
+          <p class="venue quiet small">{paper.venue}</p>
+        </li>
+      ))
+    }
+  </ol>
+
+  <div class="after">
+    <div class="empty" hidden>
+      <p>No papers match. Try a different search or topic.</p>
+      <p class="egg quiet"></p>
+    </div>
+    <button type="button" class="button more">Show all {papers.length} papers</button>
+    <p class="quiet">
+      ... and a few more papers I might have potentially missed! See my <a
+        href="https://scholar.google.com/citations?user=xH7uDXgAAAAJ&hl">Google Scholar</a
+      > for the complete list.
+    </p>
+  </div>
+</section>
+
+<script>
+  import "../scripts/papers"
+</script>
+
+<style>
+  .controls { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.5rem 1.5rem; min-width: 0; }
+  input {
+    width: 100%; min-height: 3rem; padding: 0;
+    background: none; border: 0; border-bottom: 1px solid var(--underline); border-radius: 0;
+    font-size: var(--step-1); appearance: none;
+  }
+  /* The line itself shows focus: it doubles and brightens. */
+  input:focus { outline: none; border-color: var(--text); box-shadow: 0 1px 0 var(--text); }
+  input::placeholder { color: var(--text-2); opacity: 1; }
+  input::-webkit-search-cancel-button {
+    appearance: none; width: 1.25rem; height: 1.25rem; cursor: pointer; background: var(--text-2);
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 5l10 10M15 5L5 15' stroke='%23000' stroke-width='1.5'/%3E%3C/svg%3E") center / contain no-repeat;
+  }
+  .topics { display: flex; flex-wrap: wrap; column-gap: 1.5rem; }
+  .topics button { padding-block: 0.55rem; color: var(--text-2); text-decoration: underline 2px transparent; text-underline-offset: 0.35em; }
+  .topics button:hover { color: var(--text); }
+  .topics button[aria-pressed="true"] { color: var(--text); text-decoration-color: var(--accent); }
+  .count { font-variant-numeric: tabular-nums; }
+
+  .papers { margin-top: 2rem; }
+  .row { display: grid; grid-template-columns: 2.5rem minmax(0, 1fr); column-gap: 1rem; padding-block: 0.7rem; }
+  .row.dated:not(:first-child) { padding-top: 1.75rem; }
+  .papers.ranked .row { padding-top: 0.7rem; }
+  .year { visibility: hidden; font-weight: 500; font-variant-numeric: tabular-nums; line-height: 1.35; }
+  .dated .year, .ranked .year { visibility: visible; }
+  .title { font-size: inherit; font-weight: 500; font-stretch: 100%; line-height: 1.35; letter-spacing: 0; text-wrap: pretty; }
+  .title a { text-decoration-color: var(--line); }
+  .title a:hover { text-decoration-color: var(--accent); }
+  .authors, .venue { line-height: 1.45; margin-top: 0.2rem; }
+  .venue { grid-column: 2; }
+  .me { color: var(--text); white-space: nowrap; }
+
+  .after { display: grid; justify-items: start; gap: 2rem; margin-top: 2rem; }
+  .egg:not(:empty) { margin-top: 0.5rem; }
+
+  @media (min-width: 56rem) {
+    .row { grid-template-columns: var(--aside) minmax(0, 1fr) 12.875rem; column-gap: 3rem; }
+    .venue { grid-column: 3; margin-top: 0; line-height: 1.53; }
+    .after { margin-left: calc(var(--aside) + 3rem); }
+  }
+
+  @media (max-width: 40rem) { .topics { font-size: var(--step--1); column-gap: 1.1rem; } }
+  @media (forced-colors: active) {
+    .topics button { text-decoration: none; }
+    .topics button[aria-pressed="true"] { text-decoration: underline; }
+    input:focus { outline: 2px solid Highlight; }
+  }
+
+  /* Collapsed in CSS, so nothing moves when the script arrives. */
+  :global(html.js) .papers:not(.open) .row:nth-child(n + 13) { display: none; }
+  :global(html:not(.js)) :is(.controls, .more) { display: none; }
+</style>

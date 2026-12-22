@@ -1,0 +1,22 @@
+---
+interface Props { dim?: boolean }
+// Decorative and playful: the photo swap it triggers is also a real button on the photo.
+const { dim } = Astro.props
+---
+<div class="prism" aria-hidden="true" data-prism data-dim={dim}>
+  <canvas></canvas>
+  <div class="stage" data-stage></div>
+</div>
+
+<script>
+  import { mountPrism } from "../scripts/prism"
+  document.querySelectorAll<HTMLElement>("[data-prism]").forEach(mountPrism)
+</script>
+
+<style>
+  .prism { --u: clamp(9px, 1.5vw, 32px); position: relative; height: calc(var(--u) * 20); touch-action: pan-y; }
+  /* Taller than its box, so flying bricks are not cut off. It never takes clicks from the text around it. */
+  canvas { position: absolute; top: calc(var(--u) * -8); left: 0; width: 100%; height: calc(100% + var(--u) * 14); pointer-events: none; }
+  /* Marks where the prism itself stands; the beams run to the edges of the screen. */
+  .stage { position: absolute; pointer-events: none; top: calc(var(--u) * 1.5); left: 50%; width: calc(var(--u) * 26); height: calc(var(--u) * 15.6); translate: -58%; }
+</style>

@@ -1,0 +1,24 @@
+---
+// A small ECG trace that keeps time like the heartbeat at the end of the album.
+const trace = "M0 10 H20 L23 6 L26 10 L29 1 L33 19 L36 10 L39 8 L42 10 H64"
+---
+<svg viewBox="0 0 64 20" width="48" height="16" aria-hidden="true" data-heartbeat>
+  <path d={trace} opacity="0.3" />
+  <path d={trace} class="beat" />
+</svg>
+
+<script>
+  // Beats only while it is on screen.
+  new IntersectionObserver((entries) => {
+    for (const { target, isIntersecting } of entries) target.classList.toggle("on", isIntersecting)
+  }).observe(document.querySelector("[data-heartbeat]")!)
+</script>
+
+<style>
+  svg { display: inline-block; vertical-align: middle; margin-left: 0.25rem; }
+  path { fill: none; stroke: var(--accent); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  .beat { stroke-dasharray: 24 110; animation: sweep 1.8s linear infinite paused; }
+  .on .beat { animation-play-state: running; }
+  @keyframes sweep { from { stroke-dashoffset: 24; } to { stroke-dashoffset: -110; } }
+  @media (prefers-reduced-motion: reduce) { .beat { animation: none; stroke-dasharray: none; opacity: 0.6; } }
+</style>

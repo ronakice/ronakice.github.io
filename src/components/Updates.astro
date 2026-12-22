@@ -1,0 +1,49 @@
+---
+import { updates } from "../data/updates"
+const parts = updates.map((u) => {
+  const at = u.link && u.linkText ? u.text.indexOf(u.linkText) : -1
+  return at < 0 ? { ...u, before: u.text, after: "" } : { ...u, before: u.text.slice(0, at), after: u.text.slice(at + u.linkText!.length) }
+})
+const RECENT = 5
+---
+<section id="updates" class="section wrap split">
+  <h2>Updates</h2>
+  <div>
+    {[parts.slice(0, RECENT), parts.slice(RECENT)].map((group, i) => {
+      const list = (
+        <ol>
+          {group.map((u) => (
+            <li>
+              <span class="quiet">{u.date}</span>
+              <p>{u.before}{u.link && <a href={u.link}>{u.linkText}</a>}{u.after}</p>
+            </li>
+          ))}
+        </ol>
+      )
+      return i === 0 ? list : <details><summary class="button">Older updates</summary>{list}</details>
+    })}
+  </div>
+</section>
+
+<style>
+  ol { display: grid; gap: 1.1rem; }
+  li { display: grid; gap: 0 1.5rem; }
+  li:focus { outline: none; }
+  p { max-width: 38rem; }
+  details { margin-top: 1.75rem; }
+  summary { list-style: none; cursor: pointer; }
+  summary::-webkit-details-marker { display: none; }
+  details[open] { margin-top: 1.1rem; }
+  details[open] summary { display: none; }
+  @media (min-width: 36rem) { li { grid-template-columns: 5.5rem minmax(0, 1fr); } }
+</style>
+
+<script>
+  // The button makes way for the list, so hand keyboard focus on to it.
+  const details = document.querySelector<HTMLDetailsElement>("#updates details")!
+  details.addEventListener("toggle", () => {
+    const first = details.querySelector("li")!
+    first.tabIndex = -1
+    first.focus({ preventScroll: true })
+  }, { once: true })
+</script>

@@ -1,0 +1,19 @@
+---
+import { students } from "../data/students"
+---
+<section id="mentorship" class="section wrap split">
+  <h2>Mentorship</h2>
+  <div>
+    <p class="measure">
+      During my PhD, I had the privilege of mentoring over 40 undergraduate and graduate students from the
+      University of Waterloo. Here are some of them, by last name.
+    </p>
+    <ul>{students.map((name) => <li>{name}</li>)}</ul>
+  </div>
+</section>
+
+<style>
+  ul { margin-top: 1.5rem; columns: 11.5rem; column-gap: 1.5rem; }
+  @media (max-width: 36rem) { ul { columns: 2; column-gap: 1rem; font-size: var(--step--1); } }
+  li { padding-block: 0.2rem; break-inside: avoid; }
+</style>

@@ -1,0 +1,28 @@
+---
+import Base from "../layouts/Base.astro"
+import Header from "../components/Header.astro"
+import Hero from "../components/Hero.astro"
+import Prism from "../components/Prism.astro"
+import About from "../components/About.astro"
+import Papers from "../components/Papers.astro"
+import Updates from "../components/Updates.astro"
+import Mentorship from "../components/Mentorship.astro"
+import Playlists from "../components/Playlists.astro"
+import Footer from "../components/Footer.astro"
+---
+<Base>
+  <Header />
+  <main id="main">
+    <section id="home"><Hero /><Prism /></section>
+    <About />
+    <Updates />
+    <Papers />
+    <Mentorship />
+    <Playlists />
+  </main>
+  <Footer />
+</Base>
+
+<style>
+  #home { padding-bottom: clamp(2rem, 3vw, 3rem); }
+</style>

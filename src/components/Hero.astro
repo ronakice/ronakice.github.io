@@ -1,0 +1,60 @@
+---
+import { getImage } from "astro:assets"
+import photo from "../assets/RonakPradeep_circle.png"
+import penguin from "../assets/MrPenguin_circle.png"
+const [me, him] = await Promise.all([photo, penguin].map((src) => getImage({ src, width: 480, format: "webp", quality: 82 })))
+const links = [
+  ["Email", "mailto:rpradeep@uwaterloo.ca"],
+  ["CV", "/data/RonakPradeep-CV.pdf"],
+  ["Scholar", "https://scholar.google.com/citations?user=xH7uDXgAAAAJ&hl"],
+  ["GitHub", "https://github.com/ronakice"],
+  ["X", "https://x.com/rpradeep42"],
+  ["Spotify", "https://open.spotify.com/user/qsjnogh907vnv3c6js7vcjccs?si=4139788b14f54573"],
+]
+---
+<div class="wrap hero">
+  <div class="text">
+    <h1>Ronak Pradeep</h1>
+    <p class="role">Research Scientist at <a href="https://www.databricks.com/research">Databricks AI Research</a></p>
+    <p class="lead">I work on knowledge agents: systems that search, read, and reason over large collections of data to answer hard questions.</p>
+    <p class="quiet">PhD from the <a href="https://uwaterloo.ca/">University of Waterloo</a>, as an Apple PhD Fellow.</p>
+    <ul>{links.map(([name, href]) => <li><a href={href}>{name}</a></li>)}</ul>
+  </div>
+  <button type="button" class="photo" aria-label="Photo of Ronak Pradeep. Swap it." data-photo data-other={him.src}>
+    <img src={me.src} width="240" height="240" alt="Ronak Pradeep" fetchpriority="high" />
+  </button>
+</div>
+
+<script>
+  const button = document.querySelector<HTMLButtonElement>("[data-photo]")!
+  const img = button.querySelector("img")!
+  const swap = () => {
+    const next = button.dataset.other!
+    button.dataset.other = img.getAttribute("src")!
+    img.src = next
+    img.alt = img.alt === "Ronak Pradeep" ? "Mr Penguin" : "Ronak Pradeep"
+    button.setAttribute("aria-label", `Photo of ${img.alt}. Swap it.`)
+  }
+  button.addEventListener("click", swap)
+  document.addEventListener("prism:knock", swap)
+  // Fetch the other portrait only once someone looks likely to need it.
+  const warm = () => { new Image().src = button.dataset.other! }
+  document.getElementById("home")!.addEventListener("pointerover", warm, { once: true })
+</script>
+
+<style>
+  .hero { display: grid; gap: 1.75rem 3rem; padding-block: clamp(1rem, 4vw, 3.25rem) clamp(1rem, 2vw, 1.5rem); }
+  h1 { font-family: "Archivo Variable", "Archivo Head", system-ui, sans-serif; font-size: var(--step-3); font-stretch: 78%; line-height: 0.92; letter-spacing: -0.025em; word-spacing: 0.06em; margin-left: -0.04em; }
+  .role { font-size: 1.5rem; font-weight: 600; font-stretch: 94%; line-height: 1.25; margin-top: 1.4rem; }
+  .role a { color: var(--accent); text-decoration-color: transparent; white-space: nowrap; }
+  .role a:hover { text-decoration-color: currentColor; }
+  .lead { max-width: 35rem; margin-block: 0.6rem 0.6rem; }
+  ul { display: flex; flex-wrap: wrap; column-gap: clamp(0.6rem, 5.5vw - 0.6rem, 1.5rem); margin-top: 0.9rem; }
+  li a { display: inline-block; padding-block: 0.6rem; font-weight: 500; }
+  .photo { width: clamp(7rem, 20vw, 15rem); border-radius: 50%; }
+  .photo:focus-visible { border-radius: 50%; }
+  .photo:active img { scale: 0.96; }
+  img { width: 100%; height: auto; border-radius: 50%; transition: scale 120ms; }
+  @media (min-width: 48rem) { .hero { grid-template-columns: minmax(0, 1fr) auto; align-items: center; } }
+  @media (max-width: 47.99rem) { .photo { order: -1; } }
+</style>

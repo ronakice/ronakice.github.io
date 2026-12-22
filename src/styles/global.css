@@ -1,0 +1,113 @@
+/* Design system. Databricks colours: navy and oat neutrals, one red accent. The full
+   spectrum belongs only to pictures (prism, playlist covers). One type family, whose
+   width axis does the work a second display face would. */
+
+/* Archivo cut down to the weights and widths used here, which halves the file. To use others, remake it:
+   fonttools varLib.instancer <package>/files/archivo-latin-wdth-normal.woff2 wght=400:600 wdth=78:100
+   Italics are slanted by the browser; a real italic would cost another 100 KB for a few words. */
+@font-face {
+  font-family: "Archivo Variable"; font-weight: 400 600; font-stretch: 78% 100%; font-display: swap;
+  src: url("../assets/fonts/archivo-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* Fetched only if a name needs it, such as one with ł or ć. Its ranges must equal those above,
+   or Chrome treats the two as rival fonts and drops one. */
+@font-face {
+  font-family: "Archivo Variable"; font-weight: 400 600; font-stretch: 78% 100%; font-display: swap;
+  src: url("@fontsource-variable/archivo/files/archivo-latin-ext-wdth-normal.woff2") format("woff2");
+  unicode-range: U+0100-0130, U+0132-0151, U+0154-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* System fonts scaled to Archivo's width, so text does not rewrap when it arrives. */
+@font-face { font-family: "Archivo Body"; src: local("Arial"), local("Roboto"); size-adjust: 98.2%; }
+@font-face { font-family: "Archivo Head"; font-weight: 600; src: local("Arial Bold"), local("Roboto Bold"); size-adjust: 78.7%; }
+
+:root {
+  color-scheme: dark;
+  --bg: #000;
+  --surface: #13262d;      /* inputs, buttons */
+  --line: #26414b;
+  --text: #f9f7f4;
+  --text-2: #a3b1b6;       /* supporting text */
+  --underline: #5d757e;
+  --accent: #ff3621;       /* 3.4:1 on oat: large or bold text and shapes only */
+
+  --step--1: 0.9375rem;
+  --step-0: 1.0625rem;
+  --step-1: 1.3125rem;
+  --step-2: 2rem;
+  --step-3: clamp(3.5rem, 2.2rem + 6vw, 6.5rem);
+
+  --gutter: clamp(1.25rem, 4vw, 3rem);
+  --page: 72rem;
+  --aside: 13rem;          /* left column that holds section headings */
+  --section: clamp(4.5rem, 9vw, 7.5rem);
+  --radius: 3px;
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f9f7f4;
+  --surface: #ebe8e2;
+  --line: #d5d0c7;
+  --text: #0b2026;
+  --text-2: #4c626b;
+  --underline: #7d8d93;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 5rem; -webkit-text-size-adjust: 100%; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font: 400 var(--step-0) / 1.6 "Archivo Variable", "Archivo Body", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3 { font-weight: 600; font-stretch: 84%; line-height: 1.05; letter-spacing: -0.015em; text-wrap: balance; }
+h2 { font-size: var(--step-2); }
+h3 { font-size: var(--step-1); font-stretch: 92%; line-height: 1.25; letter-spacing: -0.005em; }
+p { text-wrap: pretty; }
+ul, ol { padding: 0; list-style: none; }
+img, svg, canvas, iframe { display: block; max-width: 100%; }
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; background: none; border: 0; padding: 0; }
+
+a { color: inherit; text-decoration: underline 1px var(--underline); text-underline-offset: 0.2em; }
+a:hover { text-decoration-color: var(--accent); text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; border-radius: 2px; }
+::selection { background: var(--accent); color: #000; }
+
+/* The header takes two lines here. */
+@media (max-width: 40rem) { html { scroll-padding-top: 7rem; } }
+
+.wrap { max-width: calc(var(--page) + 2 * var(--gutter)); margin-inline: auto; padding-inline: var(--gutter); }
+.section { padding-block: 0 var(--section); }
+/* Heading on the left, content on the right; stacked on small screens. */
+.split { display: grid; gap: 1.75rem; }
+@media (min-width: 56rem) { .split { grid-template-columns: var(--aside) minmax(0, 1fr); gap: 3rem; align-items: first baseline; } }
+.measure { max-width: 38rem; }
+.quiet { color: var(--text-2); }
+.small { font-size: var(--step--1); }
+
+/* The one button style. */
+.button {
+  display: inline-flex; align-items: center; gap: 0.5rem; min-height: 2.75rem; padding: 0 1rem;
+  border: 1px solid var(--underline); border-radius: var(--radius); font-weight: 450; text-decoration: none;
+}
+.button:hover { border-color: var(--text); }
+
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+[hidden] { display: none !important; }
+
+/* Without scripts, leave out what would do nothing. */
+@media (scripting: none) { [data-theme-toggle], [data-prism], [data-portrait] { display: none !important; } [data-photo] { pointer-events: none; } }
+
+@media print {
+  :root { --bg: #fff !important; --text: #000 !important; --text-2: #444 !important; --accent: #000 !important; }
+  .skip, header, [data-prism], [data-portrait], .controls, .more, summary, .cover, .play, [data-embed] { display: none !important; }
+  .papers .row { display: grid !important; break-inside: avoid; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
